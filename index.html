@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Aryan ❤️ Anusha</title>
+
+<style>
+body{
+    margin:0;
+    text-align:center;
+    font-family: 'Comic Sans MS', cursive;
+    background: linear-gradient(135deg,#ff758c,#ff7eb3);
+    color:white;
+    overflow:hidden;
+}
+
+.container{
+    margin-top:120px;
+}
+
+h1{
+    padding:0 20px;
+}
+
+button{
+    padding:12px 25px;
+    margin:15px;
+    font-size:18px;
+    border:none;
+    border-radius:25px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.correct{
+    background:white;
+    color:#ff4d6d;
+}
+
+.wrong{
+    background:#ff4d6d;
+    color:white;
+}
+
+.hidden{
+    display:none;
+}
+
+#no{
+    position:absolute;
+    background:#ff4d6d;
+    color:white;
+}
+
+.envelope{
+    display:inline-block;
+    background:white;
+    color:#ff4d6d;
+    padding:20px;
+    margin:20px;
+    border-radius:15px;
+    cursor:pointer;
+    transition:0.3s;
+    font-weight:bold;
+}
+
+.envelope:hover{
+    transform:scale(1.1);
+}
+
+#giftMessage{
+    margin-top:25px;
+    font-size:20px;
+    padding:0 20px;
+}
+
+/* Floating Hearts */
+.heart{
+    position:absolute;
+    bottom:-20px;
+    animation: floatUp linear infinite;
+    pointer-events:none;
+}
+
+@keyframes floatUp{
+    0%{
+        transform:translateY(0) translateX(0);
+        opacity:1;
+    }
+    50%{
+        transform:translateY(-50vh) translateX(20px);
+    }
+    100%{
+        transform:translateY(-110vh) translateX(-20px);
+        opacity:0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1 id="question"></h1>
+    <div id="options"></div>
+</div>
+
+<div id="final" class="hidden">
+    <h1>Anusha… will you be my Valentine? ❤️</h1>
+    <button id="yes" class="correct">Yes obviously 💖</button>
+    <button id="no">No 🙈</button>
+</div>
+
+<div id="surprise" class="hidden">
+    <h1>You chose YES 😌❤️</h1>
+    <p>Distance: Thousands of km 🌍  
+    Heart distance: 0 km 💕</p>
+
+    <div class="envelope" onclick="gift(1)">💌 Envelope 1</div>
+    <div class="envelope" onclick="gift(2)">💌 Envelope 2</div>
+    <div class="envelope" onclick="gift(3)">💌 Envelope 3</div>
+
+    <div id="giftMessage"></div>
+</div>
+
+<script>
+
+/* QUESTIONS */
+const questions = [
+{
+q:"Question 1: Who misses the other more? 🥺",
+options:["You","Me (obviously correct answer)"],
+correct:1
+},
+{
+q:"Question 2: What hurts most in long distance? 🌍",
+options:["Slow WiFi","Not being able to hug you"],
+correct:1
+},
+{
+q:"Question 3: What keeps us strong? 💪",
+options:["Good morning texts","Love + trust + stupid reels"],
+correct:1
+},
+{
+q:"Question 4: Who is the cutest introvert alive? 😌",
+options:["Some random girl","Anushaaa 💕"],
+correct:1
+}
+];
+
+let current = 0;
+
+function loadQuestion(){
+    document.getElementById("question").innerHTML = questions[current].q;
+    let optionsDiv = document.getElementById("options");
+    optionsDiv.innerHTML = "";
+
+    questions[current].options.forEach((opt,index)=>{
+        let btn = document.createElement("button");
+        btn.innerHTML = opt;
+        btn.className = index === questions[current].correct ? "correct":"wrong";
+        btn.onclick = ()=>{
+            if(index === questions[current].correct){
+                current++;
+                if(current < questions.length){
+                    loadQuestion();
+                }else{
+                    document.querySelector(".container").classList.add("hidden");
+                    document.getElementById("final").classList.remove("hidden");
+                }
+            }else{
+                alert("Wrong answer 😤 Try again.");
+            }
+        }
+        optionsDiv.appendChild(btn);
+    });
+}
+
+loadQuestion();
+
+/* NO BUTTON RUNS */
+document.getElementById("no").addEventListener("mouseover",function(){
+    this.style.left=Math.random()*(window.innerWidth-100)+"px";
+    this.style.top=Math.random()*(window.innerHeight-50)+"px";
+});
+
+/* YES CLICK */
+document.getElementById("yes").onclick=function(){
+    document.getElementById("final").classList.add("hidden");
+    document.getElementById("surprise").classList.remove("hidden");
+    confetti();
+};
+
+/* GIFTS */
+function gift(num){
+    const msg=document.getElementById("giftMessage");
+    if(num===1)
+        msg.innerHTML="💌 A virtual hug that lasts across continents.";
+    if(num===2)
+        msg.innerHTML="🌙 A promise that distance will never win against us.";
+    if(num===3)
+        msg.innerHTML="✈️ A future plane ticket to close this distance forever.";
+}
+
+/* FLOATING HEARTS */
+function createHeart(){
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "❤️";
+
+    heart.style.left = Math.random()*100+"vw";
+    heart.style.fontSize = (Math.random()*25+15)+"px";
+    heart.style.animationDuration = (Math.random()*3+4)+"s";
+
+    document.body.appendChild(heart);
+
+    setTimeout(()=>heart.remove(),7000);
+}
+setInterval(createHeart,300);
+
+/* CONFETTI */
+function confetti(){
+    for(let i=0;i<80;i++){
+        const c=document.createElement("div");
+        c.innerHTML="🎉";
+        c.style.position="absolute";
+        c.style.left=Math.random()*100+"vw";
+        c.style.top=Math.random()*100+"vh";
+        c.style.fontSize="20px";
+        document.body.appendChild(c);
+        setTimeout(()=>c.remove(),2000);
+    }
+}
+
+</script>
+
+</body>
+</html>
